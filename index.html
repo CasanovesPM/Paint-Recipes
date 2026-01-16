@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulador de Pinturas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>🎨 Formulador de Pinturas</h1>
+  <p>Seleccioná un producto, volumen y accedé a su fórmula y proceso</p>
+</header>
+
+<div class="container">
+  <label for="productoSelect">🧪 Producto:</label>
+  <select id="productoSelect">
+    <option value="">-- Elegí un producto --</option>
+    <option value="latex">Pintura Látex</option>
+    <option value="epoxi">Pintura Epoxi</option>
+    <option value="poliuretanica">Pintura Poliuretánica</option>
+    <option value="membrana">Membrana Líquida</option>
+    <option value="fibrada">Manta Fibrada</option>
+    <option value="sellador">Sellador / Fijador</option>
+    <option value="esmalte">Esmalte Sintético</option>
+    <option value="enduido">Enduido Plástico</option>
+  </select>
+
+  <label for="volumenSelect">🔢 Volumen:</label>
+  <select id="volumenSelect">
+    <option value="1">1 Litro</option>
+    <option value="4">4 Litros</option>
+    <option value="10">10 Litros</option>
+    <option value="20">20 Litros</option>
+  </select>
+
+  <div class="formula">
+    <div class="titulo">🧪 Fórmula:</div>
+    <ul id="listaFormula"></ul>
+  </div>
+
+  <div class="proceso">
+    <div class="titulo">⚙️ Proceso paso a paso:</div>
+    <ol id="listaProceso"></ol>
+  </div>
+
+  <div class="aplicacion">
+    <div class="titulo">🏃‍♂️ Aplicación:</div>
+    <ul id="listaAplicacion"></ul>
+  </div>
+
+  <div class="acciones">
+    <button onclick="guardarFormula()">💾 Guardar Fórmula</button>
+    <button onclick="exportarPDF()">📄 Exportar a PDF</button>
+  </div>
+
+  <div class="guardadas">
+    <div class="titulo">📂 Fórmulas Guardadas:</div>
+    <ul id="listaGuardadas"></ul>
+  </div>
+</div>
+
+<script src="js.js"></script>
+
+</body>
+</html>

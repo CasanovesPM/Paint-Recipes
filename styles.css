@@ -1,0 +1,83 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+header {
+  background-color: #1976d2;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+select, button {
+  padding: 12px;
+  width: 100%;
+  font-size: 1em;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  cursor: pointer;
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #0b7dda;
+}
+
+.titulo {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+ul, ol {
+  padding-left: 20px;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.acciones button {
+  flex: 1;
+}
+
+.guardadas ul {
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.aplicacion {
+  margin-top: 30px;
+  background-color: #f0f8ff;
+  padding: 15px;
+  border-left: 5px solid #2196f3;
+  border-radius: 8px;
+}
+
+.aplicacion p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 1em;
+}

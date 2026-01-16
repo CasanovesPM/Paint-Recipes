@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulador de Pinturas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+    header {
+      background-color: #1976d2;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    select, button {
+      padding: 10px;
+      width: 100%;
+      font-size: 1em;
+      margin-bottom: 20px;
+    }
+    .formula, .proceso {
+      margin-top: 20px;
+    }
+    .formula ul, .proceso ol {
+      padding-left: 20px;
+    }
+    .titulo {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🧪 Formulador de Pinturas</h1>
+  <p>Seleccioná el producto para ver su fórmula y proceso paso a paso</p>
+</header>
+
+<div class="container">
+  <select id="productoSelect">
+    <option value="">-- Elegí un producto --</option>
+    <option value="latex">Pintura Látex</option>
+    <option value="epoxi">Pintura Epoxi</option>
+    <option value="poliuretanica">Pintura Poliuretánica</option>
+    <option value="membrana">Membrana Líquida</option>
+    <option value="fibrada">Manta Fibrada</option>
+    <option value="sellador">Sellador / Fijador</option>
+    <option value="esmalte">Esmalte Sintético</option>
+    <option value="enduido">Enduido Plástico</option>
+  </select>
+
+  <div class="formula">
+    <div class="titulo">🧪 Fórmula</div>
+    <ul id="listaFormula"></ul>
+  </div>
+
+  <div class="proceso">
+    <div class="titulo">⚙️ Proceso paso a paso</div>
+    <ol id="listaProceso"></ol>
+  </div>
+</div>
+
+<script>
+  const formulas = {
+    latex: {
+      ingredientes: [
+        "Agua: 400 ml",
+        "Emulsión Acrílica (Acronal): 250 ml",
+        "Carbonato de Calcio: 250 g",
+        "Caolín: 100 g",
+        "Dióxido de Titanio: 50 g",
+        "Espesante HEC: 2 g",
+        "Amoníaco: 1 ml",
+        "Antiespumante: 2 ml",
+        "Fungicida: 1 ml",
+        "Coalescente: 10 ml",
+        "Conservante: 1 ml"
+      ],
+      proceso: [
+        "Disolver el espesante en parte del agua y agitar hasta gelificar.",
+        "Agregar el carbonato, caolín y dióxido de titanio lentamente.",
+        "Añadir la emulsión acrílica y mezclar a fondo.",
+        "Incorporar el resto de aditivos: antiespumante, fungicida, conservante, coalescente.",
+        "Ajustar pH con amoníaco.",
+        "Homogeneizar 15 minutos y envasar."
+      ]
+    },
+    epoxi: {
+      ingredientes: [
+        "Resina Epoxi Parte A: 500 ml",
+        "Endurecedor Parte B: 250 ml",
+        "Pigmento: 30 g",
+        "Solvente Epoxi: 100 ml"
+      ],
+      proceso: [
+        "Mezclar resina parte A con pigmentos.",
+        "Agregar solvente y agitar.",
+        "Antes de aplicar, mezclar con parte B en proporción 2:1.",
+        "Aplicar con rodillo o pincel sobre superficie limpia."
+      ]
+    },
+    poliuretanica: {
+      ingredientes: [
+        "Resina Poliuretánica: 500 ml",
+        "Catalizador: 150 ml",
+        "Solvente PU: 150 ml",
+        "Pigmento: 40 g"
+      ],
+      proceso: [
+        "Mezclar resina con pigmento y solvente.",
+        "Agregar catalizador justo antes de usar.",
+        "Aplicar en capas delgadas y dejar secar entre manos.",
+        "Limpiar equipos inmediatamente."
+      ]
+    },
+    membrana: {
+      ingredientes: [
+        "Acronal o similar: 300 ml",
+        "Agua: 400 ml",
+        "Carbonato de Calcio: 250 g",
+        "Espesante HEC: 3 g",
+        "Fibras Acrílicas: 20 g",
+        "Fungicida: 2 ml"
+      ],
+      proceso: [
+        "Disolver espesante en agua hasta formar gel.",
+        "Agregar cargas y fibras mientras se agita.",
+        "Incorporar emulsión acrílica.",
+        "Agregar aditivos y homogeneizar.",
+        "Aplicar en techos limpios en 2-3 capas."
+      ]
+    },
+    fibrada: {
+      ingredientes: [
+        "Emulsión Acrílica: 300 ml",
+        "Fibras de vidrio o acrílicas: 30 g",
+        "Agua: 350 ml",
+        "Carbonato de Calcio: 300 g",
+        "Espesante: 2 g",
+        "Fungicida: 1 ml"
+      ],
+      proceso: [
+        "Formar gel con espesante en el agua.",
+        "Agregar cargas y fibras mientras se agita constantemente.",
+        "Incorporar emulsión y aditivos.",
+        "Aplicar con llana o pincel sobre superficies horizontales."
+      ]
+    },
+    sellador: {
+      ingredientes: [
+        "Acronal o PVA: 250 ml",
+        "Agua: 750 ml",
+        "Amoníaco: 1 ml",
+        "Antiespumante: 1 ml"
+      ],
+      proceso: [
+        "Mezclar agua con antiespumante.",
+        "Agregar lentamente el ligante (Acronal/PVA).",
+        "Ajustar pH con amoníaco si es necesario.",
+        "Homogeneizar y dejar reposar 1 hora antes de usar."
+      ]
+    },
+    esmalte: {
+      ingredientes: [
+        "Resina alquídica: 400 ml",
+        "Pigmento: 30 g",
+        "Solvente sintético: 200 ml",
+        "Secante: 5 ml"
+      ],
+      proceso: [
+        "Dispersar pigmento en parte del solvente.",
+        "Agregar resina lentamente bajo agitación.",
+        "Incorporar el resto del solvente y secante.",
+        "Homogeneizar durante 10 minutos."
+      ]
+    },
+    enduido: {
+      ingredientes: [
+        "Carbonato de calcio: 600 g",
+        "Caolín: 300 g",
+        "Adhesivo PVA: 200 ml",
+        "Agua: 400 ml",
+        "Fungicida: 2 ml"
+      ],
+      proceso: [
+        "Mezclar agua con fungicida.",
+        "Agregar lentamente el adhesivo.",
+        "Incorporar las cargas bajo agitación constante.",
+        "Mezclar hasta formar una pasta homogénea."
+      ]
+    }
+  };
+
+  const select = document.getElementById("productoSelect");
+  const listaFormula = document.getElementById("listaFormula");
+  const listaProceso = document.getElementById("listaProceso");
+
+  select.addEventListener("change", () => {
+    const seleccionado = select.value;
+    listaFormula.innerHTML = "";
+    listaProceso.innerHTML = "";
+
+    if (formulas[seleccionado]) {
+      formulas[seleccionado].ingredientes.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listaFormula.appendChild(li);
+      });
+
+      formulas[seleccionado].proceso.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listaProceso.appendChild(li);
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
